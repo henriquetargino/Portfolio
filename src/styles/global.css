@@ -1258,6 +1258,7 @@ html.has-cursor * {
 }
 
 .cert-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     border: 1px solid var(--hair);
@@ -1312,11 +1313,36 @@ html.has-cursor * {
     margin-bottom: 1.2rem;
 }
 
+.cert-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.4rem;
+    margin-top: auto;
+}
+
 .cert-link {
     font-family: var(--mono);
     font-size: .76rem;
     color: var(--accent);
-    margin-top: auto;
+    text-decoration: none;
+}
+
+/* link esticado: o card inteiro abre o certificado */
+.cert-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+/* o link do LinkedIn fica acima da camada do card */
+.cert-alt {
+    position: relative;
+    z-index: 1;
+}
+
+.cert-alt:hover {
+    text-decoration: underline;
 }
 
 /* ---- responsive (novas seções) ---- */
@@ -1375,8 +1401,9 @@ html.has-cursor * {
 }
 
 .cert-track.playing {
-    /* delay negativo: começa ~na metade da Asimov (1º slide), não no zero */
-    animation: certscroll 45s linear -7.5s infinite;
+    /* 60s com 4 slides = mesma velocidade dos 45s com 3.
+       delay negativo: começa ~na metade da Asimov (1º slide), não no zero */
+    animation: certscroll 60s linear -7.5s infinite;
 }
 
 .cert-carousel:hover .cert-track.playing {

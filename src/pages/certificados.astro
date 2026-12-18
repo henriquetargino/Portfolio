@@ -14,22 +14,27 @@ const base = import.meta.env.BASE_URL;
       <L as="p" class="detail-lead" en="Some of the certificates I earned along the way." pt="Alguns dos certificados que conquistei ao longo da jornada." />
 
       <div class="cert-grid" style="margin-top:1rem;">
-        {certificates.map((c) => (
-          <a
-            class="cert-card"
-            href={(c.doc || c.image) ? `${base}${c.doc || c.image}` : undefined}
-            target={(c.doc || c.image) ? '_blank' : undefined}
-            rel="noopener"
-          >
-            <div class="cert-inst">
-              <img src={`${base}${c.logo}`} alt={c.institution} />
-              <span>{c.institution}</span>
+        {certificates.map((c) => {
+          const file = c.doc || c.image;
+          // o card inteiro continua abrindo o certificado (link esticado no CSS);
+          // o link do LinkedIn fica por cima, então dá pra ter os dois sem <a> dentro de <a>
+          return (
+            <div class="cert-card">
+              <div class="cert-inst">
+                <img src={`${base}${c.logo}`} alt={c.institution} />
+                <span>{c.institution}</span>
+              </div>
+              <L as="h4" en={c.titleEn ?? c.title} pt={c.title} />
+              <L as="p" class="cert-date" en={c.dateEn ?? c.date} pt={c.date} />
+              {(file || c.linkedin) && (
+                <div class="cert-links">
+                  {file && <a class="cert-link cert-main" href={`${base}${file}`} target="_blank" rel="noopener"><L en="see certificate →" pt="ver certificado →" /></a>}
+                  {c.linkedin && <a class="cert-link cert-alt" href={c.linkedin} target="_blank" rel="noopener"><L en="see on LinkedIn ↗" pt="ver no LinkedIn ↗" /></a>}
+                </div>
+              )}
             </div>
-            <L as="h4" en={c.titleEn ?? c.title} pt={c.title} />
-            <L as="p" class="cert-date" en={c.dateEn ?? c.date} pt={c.date} />
-            {(c.doc || c.image) && <span class="cert-link"><L en="see certificate →" pt="ver certificado →" /></span>}
-          </a>
-        ))}
+          );
+        })}
       </div>
     </div>
   </main>
